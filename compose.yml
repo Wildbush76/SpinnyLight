@@ -10,7 +10,6 @@ services:
     environment:
       - DATA_PATH=/var/lib/spinnylight/
     volumes:
-      - spinnylight:/var/lib/spinnylight
       - /var/run/dbus:/var/run/dbus
 
     pull_policy: every_1h
@@ -25,6 +24,3 @@ services:
 secrets:
   discord_token:
     file: ./token.txt
-
-volumes:
-  spinnylight:

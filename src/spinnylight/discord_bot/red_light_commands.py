@@ -28,26 +28,28 @@ class ShreddedCabbageCommands(commands.Cog):
         file = discord.File(file)
         await interaction.response.send_message(content=message, file=file)
 
-    @app_commands.command(name="log_dump")
-    async def _log_dump(self, interaction: discord.Interaction):
-        self._logger.debug("Dumping logs")
-        await self._send_file(interaction, self._settings.log_file, "Log file")
-
-    @app_commands.command(name="clear_logs")
-    async def _clear_logs(self, interaction: discord.Interaction):
-        if self._settings.log_file.exists():
-            self._settings.log_file.unlink()
-            await interaction.response.send_message(content="Logs cleared")
-        else:
-            await interaction.response.send_message("No logs found")
-        self._logger.debug("Clearing logs")
-
     @app_commands.command(name="trigger_light")
     async def _trigger_light(self, interaction: discord.Interaction):
+        if not self._red_light_client.connected:
+            await interaction.response.send_message(
+                "Light not connected cannot trigger :C"
+            )
+            return
+
         self._red_light_client.trigger()
         await interaction.response.send_message(
             "https://klipy.com/gifs/alarm-red-alert-2"
         )
+
+    @app_commands.command(name="status")
+    async def _status(self, interaction: discord.Interaction):
+        status = "✅" if self._red_light_client.connected else "❌"
+        embed = discord.Embed(
+            color=discord.Color.green(),
+            title="Light Status",
+            description=f"Status -> {status}",
+        )
+        await interaction.response.send_message(embed=embed)
 
 
 async def setup(bot: commands.Bot):

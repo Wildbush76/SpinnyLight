@@ -55,6 +55,10 @@ class LightClient:
     def trigger(self) -> None:
         self._trigger.set()
 
+    @property
+    def connected(self):
+        return self._connection is None or self._connection.done()
+
     async def _send_light_trigger(self, client: BleakClient) -> None:
         try:
             await client.write_gatt_char(
