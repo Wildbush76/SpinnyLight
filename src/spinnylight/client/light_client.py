@@ -57,7 +57,7 @@ class LightClient:
 
     @property
     def connected(self):
-        return self._connection is None or self._connection.done()
+        return self._connection is not None and not self._connection.done()
 
     async def _send_light_trigger(self, client: BleakClient) -> None:
         try:
