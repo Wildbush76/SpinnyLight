@@ -11,10 +11,10 @@ from ..client.light_client import get_light_client
 from .bot_settings import get_bot_settings
 
 
-class ShreddedCabbageCommands(commands.Cog):
+class RedLightCommands(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self._bot = bot
-        self._logger = getLogger(ShreddedCabbageCommands.__name__)
+        self._logger = getLogger(RedLightCommands.__name__)
         self._settings = get_bot_settings()
         self._red_light_client = get_light_client()
 
@@ -53,4 +53,4 @@ class ShreddedCabbageCommands(commands.Cog):
 
 
 async def setup(bot: commands.Bot):
-    await bot.add_cog(ShreddedCabbageCommands(bot))
+    await bot.add_cog(RedLightCommands(bot))
